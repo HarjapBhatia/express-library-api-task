@@ -1,1 +1,13 @@
-// Tasks 1, 3, 4, 5 and 6: write your code here
+const express = require('express');
+const app = express();
+const port = 3000;
+
+app.use(express.json());
+
+app.get('/', (req, res) => {
+  res.send('welcome to the book server!');
+});
+
+app.listen(port, () => {
+  console.log(`Server is running on http://localhost:${port}`);
+});
