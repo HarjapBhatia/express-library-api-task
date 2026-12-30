@@ -4,8 +4,11 @@ const port = 3000;
 
 const bookRoutes = require('./routes/bookRoutes.js');
 
+app.use(express.static('public'));
 app.use(express.json());
 
+app.use(logger);
+app.use(validateBook);
 app.use('/books', bookRoutes);
 
 app.get('/', (req, res) => {
