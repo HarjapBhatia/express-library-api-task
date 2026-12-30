@@ -11,15 +11,14 @@ app.use(express.static('public'));
 app.use(express.json());
 
 app.use(logger);
-app.use(notFound);
-app.use(errorHandler);
-
 app.use('/books', bookRoutes);
 
 app.get('/', (req, res) => {
     res.send('welcome to the book server!');
 });
 
+app.use(errorHandler);
+app.use(notFound);
 app.get('/crash', errorHandler, (req, res) => {
     throw new Error('Server crash test');
 });
