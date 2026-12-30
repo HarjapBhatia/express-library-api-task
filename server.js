@@ -2,7 +2,11 @@ const express = require('express');
 const app = express();
 const port = 3000;
 
+const bookRoutes = require('./routes/bookRoutes.js');
+
 app.use(express.json());
+
+app.use('/books', bookRoutes);
 
 app.get('/', (req, res) => {
   res.send('welcome to the book server!');
