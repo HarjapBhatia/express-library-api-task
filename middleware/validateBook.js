@@ -1,7 +1,7 @@
 const validateBook = (req, res, next) => {
-    const {title, author} = req.body;
-    if (!title || !author) {
-        return res.status(400).json({ message: 'Title and author are required' });
+    const {title, author, year} = req.body;
+    if (!title || !author || !year) {
+        return res.status(400).json({ message: 'Title, author, and year are required' });
     }
     next();
 };

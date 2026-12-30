@@ -1,6 +1,7 @@
 const express = require('express')
 const router = express.Router()
-const books = require('./data/books.js')
+const books = require('../data/books.js')
+const validateBook = require('../middleware/validateBook.js')
 
 router.get('/', (req, res) => {
   res.json(books)
@@ -27,27 +28,26 @@ router.get('/:id', (req, res) => {
 });
 
 
-router.post('/', (req, res) => {
-    const { title, author } = req.body;
-    if (!title || !author) {
-      return res.status(400).json({ message: 'Title and author are required' });
-    }
+router.post('/', validateBook, (req, res) => {
+    const { title, author, year } = req.body;
     const newBook = {
       id: books.length + 1,
       title,
-      author
+      author,
+      year
     };
     books.push(newBook);
     res.status(201).json(newBook);
 });
 
-router.put('/:id', (req, res) => {
+router.put('/:id', validateBook, (req, res) => {
     const { id } = req.params;
-    const { title, author } = req.body;
+    const { title, author, year } = req.body;
     const book = books.find(book => book.id === parseInt(id));
     if (book) {
       book.title = title || book.title;
       book.author = author || book.author;
+      book.year = year || book.year;
       res.json(book);
     } else {
       res.status(404).json({ message: 'Book not found' });
